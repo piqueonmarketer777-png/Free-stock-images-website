@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Architecture Stock Photos | High-Quality Professional Images</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0d47a1;
+            --primary-light: #5472d3;
+            --primary-dark: #002171;
+            --secondary: #ff9800;
+            --accent: #26a69a;
+            --light: #f8f9fa;
+            --dark: #212121;
+            --gray: #757575;
+            --gray-light: #e0e0e0;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+            --border-radius: 8px;
+            --container-width: 1200px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark);
+            background-color: #fff;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 28px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            outline: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--dark);
+            border: 2px solid var(--gray-light);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo i {
+            font-size: 28px;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            padding: 10px 16px 10px 40px;
+            border: 1px solid var(--gray-light);
+            border-radius: var(--border-radius);
+            width: 240px;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .user-actions button {
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0 60px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 40%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=2070') no-repeat center right;
+            background-size: cover;
+            opacity: 0.1;
+        }
+
+        .hero-content {
+            max-width: 650px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--gray);
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Featured Images */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .filter-categories {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            background-color: white;
+            border: 1px solid var(--gray-light);
+            border-radius: 30px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .filter-options {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .sort-select {
+            padding: 10px 16px;
+            border: 1px solid var(--gray-light);
+            border-radius: var(--border-radius);
+            font-size: 14px;
+            background-color: white;
+        }
+
+        /* Image Grid */
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .image-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .image-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .image-wrapper {
+            position: relative;
+            overflow: hidden;
+            height: 240px;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .image-card:hover .image-wrapper img {
+            transform: scale(1.05);
+        }
+
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 60%, rgba(0, 0, 0, 0.7) 100%);
+            opacity: 0;
+            transition: var(--transition);
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+        }
+
+        .image-card:hover .image-overlay {
+            opacity: 1;
+        }
+
+        .image-actions {
+            display: flex;
+            gap: 10px;
+            transform: translateY(20px);
+            transition: var(--transition);
+        }
+
+        .image-card:hover .image-actions {
+            transform: translateY(0);
+        }
+
+        .action-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .action-btn:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .image-info {
+            padding: 20px;
+        }
+
+        .image-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .image-author {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--gray);
+            margin-bottom: 12px;
+        }
+
+        .image-author img {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+        }
+
+        .image-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .image-tag {
+            font-size: 12px;
+            color: var(--primary);
+            background-color: rgba(13, 71, 161, 0.1);
+            padding: 4px 10px;
+            border-radius: 30px;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 40px;
+        }
+
+        .pagination-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--gray-light);
+            background-color: white;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .pagination-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .pagination-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Featured Collections */
+        .collections {
+            background-color: #f8fafc;
+            padding: 80px 0;
+        }
+
+        .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .collection-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .collection-image {
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .collection-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .collection-card:hover .collection-image img {
+            transform: scale(1.05);
+        }
+
+        .collection-count {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: white;
+            color: var(--dark);
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .collection-info {
+            padding: 20px;
+        }
+
+        .collection-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .collection-desc {
+            color: var(--gray);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            color: #b0b0b0;
+            transition: var(--transition);
+        }
+
+        .footer-col ul li a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #b0b0b0;
+            font-size: 14px;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+        }
+
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 80vh;
+            border-radius: var(--border-radius);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+
+        .lightbox-nav button {
+            background-color: rgba(255, 255, 255, 0.2);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .lightbox-nav button:hover {
+            background-color: var(--primary);
+        }
+
+        .lightbox-info {
+            background-color: white;
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+            padding: 20px;
+            margin-top: -5px;
+        }
+
+        .lightbox-download {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Upload Section */
+        .upload-section {
+            background: linear-gradient(135deg, #0d47a1 0%, #5472d3 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .upload-section h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .upload-section p {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 40px;
+            }
+            
+            .section-title h2 {
+                font-size: 32px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .header-actions .search-box {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .hero {
+                padding: 60px 0 40px;
+            }
+            
+            .section-padding {
+                padding: 60px 0;
+            }
+            
+            .filters {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .hero-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+            
+            .section-title h2 {
+                font-size: 28px;
+            }
+            
+            .image-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .btn {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-camera"></i>
+                Archi<span>Stock</span>
+            </a>
+            
+            <nav class="nav-links">
+                <a href="#" class="active">Home</a>
+                <a href="#discover">Discover</a>
+                <a href="#collections">Collections</a>
+                <a href="#upload">Upload</a>
+                <a href="#">Premium</a>
+                <a href="#">Blog</a>
+            </nav>
+            
+            <div class="header-actions">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search for architecture photos..." id="search-input">
+                </div>
+                
+                <div class="user-actions">
+                    <button class="btn btn-outline">Sign In</button>
+                    <button class="btn btn-primary">Join Free</button>
+                </div>
+                
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>High-Quality Architecture Stock Photography</h1>
+                <p>Discover stunning professional photos of modern architecture, interior design, urban landscapes, and construction projects. All images are free to download for personal and commercial use.</p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">50K+</div>
+                        <div class="stat-label">Premium Photos</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">5K+</div>
+                        <div class="stat-label">Professional Photographers</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">10M+</div>
+                        <div class="stat-label">Downloads</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Images Section -->
+    <section class="section-padding" id="discover">
+        <div class="container">
+            <div class="section-title">
+                <h2>Featured Architecture Images</h2>
+                <p>Professionally captured DSLR photos of modern architecture, interior design, and urban landscapes</p>
+            </div>
+            
+            <!-- Filters -->
+            <div class="filters">
+                <div class="filter-categories">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="modern">Modern</button>
+                    <button class="filter-btn" data-filter="interior">Interior</button>
+                    <button class="filter-btn" data-filter="urban">Urban</button>
+                    <button class="filter-btn" data-filter="construction">Construction</button>
+                    <button class="filter-btn" data-filter="office">Office</button>
+                    <button class="filter-btn" data-filter="residential">Residential</button>
+                </div>
+                
+                <div class="filter-options">
+                    <select class="sort-select" id="sort-select">
+                        <option value="popular">Most Popular</option>
+                        <option value="newest">Newest</option>
+                        <option value="downloads">Most Downloads</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Image Grid -->
+            <div class="image-grid" id="image-grid">
+                <!-- Images will be dynamically loaded here -->
+            </div>
+            
+            <!-- Pagination -->
+            <div class="pagination">
+                <button class="pagination-btn active">1</button>
+                <button class="pagination-btn">2</button>
+                <button class="pagination-btn">3</button>
+                <button class="pagination-btn">4</button>
+                <button class="pagination-btn">5</button>
+                <button class="pagination-btn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Image (from prompt) -->
+    <section class="upload-section" id="upload">
+        <div class="container">
+            <h2>Featured Image of the Week</h2>
+            <p>"Professional DSLR photo of a diverse team of architects discussing a blueprint, modern bright office with large windows, natural morning light, shallow depth of field with copy space on the right, 8k resolution, authentic skin textures."</p>
+            <button class="btn btn-secondary" id="view-featured-btn">
+                <i class="fas fa-eye"></i> View Full Image
+            </button>
+        </div>
+    </section>
+
+    <!-- Collections Section -->
+    <section class="collections" id="collections">
+        <div class="container">
+            <div class="section-title">
+                <h2>Featured Collections</h2>
+                <p>Curated collections of architecture photography for your projects</p>
+            </div>
+            
+            <div class="collection-grid">
+                <div class="collection-card">
+                    <div class="collection-image">
+                        <img src="https://images.unsplash.com/photo-1487956382158-bb926046304a?q=80&w=2070" alt="Modern Architecture">
+                        <div class="collection-count">120 photos</div>
+                    </div>
+                    <div class="collection-info">
+                        <h3 class="collection-title">Modern Architecture</h3>
+                        <p class="collection-desc">Contemporary buildings and innovative designs from around the world</p>
+                        <button class="btn btn-outline">View Collection</button>
+                    </div>
+                </div>
+                
+                <div class="collection-card">
+                    <div class="collection-image">
+                        <img src="https://images.unsplash.com/photo-1513584684374-8bab748fbf90?q=80&w=2068" alt="Interior Design">
+                        <div class="collection-count">85 photos</div>
+                    </div>
+                    <div class="collection-info">
+                        <h3 class="collection-title">Interior Design</h3>
+                        <p class="collection-desc">Beautifully designed interiors, from minimalist to luxurious spaces</p>
+                        <button class="btn btn-outline">View Collection</button>
+                    </div>
+                </div>
+                
+                <div class="collection-card">
+                    <div class="collection-image">
+                        <img src="https://images.unsplash.com/photo-1479839672679-a46483c0e7c8?q=80&w=2010" alt="Urban Landscapes">
+                        <div class="collection-count">150 photos</div>
+                    </div>
+                    <div class="collection-info">
+                        <h3 class="collection-title">Urban Landscapes</h3>
+                        <p class="collection-desc">Cityscapes, skylines, and urban environments from global metropolises</p>
+                        <button class="btn btn-outline">View Collection</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <button class="lightbox-close" id="lightbox-close">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="lightbox-nav">
+                <button id="lightbox-prev">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button id="lightbox-next">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            
+            <img class="lightbox-img" id="lightbox-img" src="" alt="">
+            
+            <div class="lightbox-info" id="lightbox-info">
+                <!-- Lightbox info will be dynamically loaded -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="logo">
+                        <i class="fas fa-camera"></i>
+                        Archi<span>Stock</span>
+                    </a>
+                    <p>The world's leading architecture stock photography platform. Free high-quality images for creative professionals.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Categories</h3>
+                    <ul>
+                        <li><a href="#">Modern Architecture</a></li>
+                        <li><a href="#">Interior Design</a></li>
+                        <li><a href="#">Urban Landscapes</a></li>
+                        <li><a href="#">Construction Sites</a></li>
+                        <li><a href="#">Office Spaces</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">How It Works</a></li>
+                        <li><a href="#">Premium Plans</a></li>
+                        <li><a href="#">Become a Contributor</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">License Information</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 ArchiStock. All rights reserved. All images are licensed under Creative Commons Zero (CC0).</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Image data
+        const images = [
+            {
+                id: 1,
+                title: "Architects Discussing Blueprint",
+                description: "Professional DSLR photo of a diverse team of architects discussing a blueprint in a modern office with natural morning light.",
+                author: "Michael Chen",
+                authorAvatar: "https://randomuser.me/api/portraits/men/32.jpg",
+                url: "https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=2064",
+                tags: ["office", "modern", "team", "blueprint", "architects"],
+                category: "office",
+                downloads: 1250,
+                likes: 320,
+                resolution: "8K",
+                featured: true
+            },
+            {
+                id: 2,
+                title: "Modern Glass Office Building",
+                description: "Contemporary office building with glass facade reflecting the sky, shot with shallow depth of field.",
+                author: "Sarah Johnson",
+                authorAvatar: "https://randomuser.me/api/portraits/women/44.jpg",
+                url: "https://images.unsplash.com/photo-1487956382158-bb926046304a?q=80&w=2070",
+                tags: ["modern", "glass", "office", "exterior"],
+                category: "modern",
+                downloads: 890,
+                likes: 210,
+                resolution: "6K"
+            },
+            {
+                id: 3,
+                title: "Minimalist Living Room Interior",
+                description: "Scandinavian style living room with large windows, natural light, and minimalist furniture.",
+                author: "David Kim",
+                authorAvatar: "https://randomuser.me/api/portraits/men/22.jpg",
+                url: "https://images.unsplash.com/photo-1513584684374-8bab748fbf90?q=80&w=2068",
+                tags: ["interior", "minimalist", "living room", "scandinavian"],
+                category: "interior",
+                downloads: 1540,
+                likes: 430,
+                resolution: "6K"
+            },
+            {
+                id: 4,
+                title: "Urban Skyscraper Sunset",
+                description: "City skyline at sunset with towering skyscrapers and warm golden hour lighting.",
+                author: "Alex Morgan",
+                authorAvatar: "https://randomuser.me/api/portraits/men/67.jpg",
+                url: "https://images.unsplash.com/photo-1479839672679-a46483c0e7c8?q=80&w=2010",
+                tags: ["urban", "city", "skyscraper", "sunset"],
+                category: "urban",
+                downloads: 2100,
+                likes: 560,
+                resolution: "8K"
+            },
+            {
+                id: 5,
+                title: "Construction Site Drone View",
+                description: "Aerial drone shot of a large construction site with cranes and workers.",
+                author: "Robert Williams",
+                authorAvatar: "https://randomuser.me/api/portraits/men/75.jpg",
+                url: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=2070",
+                tags: ["construction", "drone", "aerial", "site"],
+                category: "construction",
+                downloads: 720,
+                likes: 180,
+                resolution: "4K"
+            },
+            {
+                id: 6,
+                title: "Modern Residential House",
+                description: "Clean architectural lines of a contemporary residential house with wooden accents.",
+                author: "Jennifer Lee",
+                authorAvatar: "https://randomuser.me/api/portraits/women/33.jpg",
+                url: "https://images.unsplash.com/photo-1518780664697-55e3ad937233?q=80&w=1965",
+                tags: ["residential", "modern", "house", "wood"],
+                category: "residential",
+                downloads: 980,
+                likes: 240,
+                resolution: "6K"
+            },
+            {
+                id: 7,
+                title: "Office Meeting Room",
+                description: "Modern meeting room with sleek furniture and large windows overlooking the city.",
+                author: "Thomas Wright",
+                authorAvatar: "https://randomuser.me/api/portraits/men/55.jpg",
+                url: "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?q=80&w=2070",
+                tags: ["office", "meeting", "modern", "interior"],
+                category: "office",
+                downloads: 1120,
+                likes: 290,
+                resolution: "6K"
+            },
+            {
+                id: 8,
+                title: "Architectural Model Close-up",
+                description: "Detailed shot of an architectural scale model with precise miniature elements.",
+                author: "Maria Garcia",
+                authorAvatar: "https://randomuser.me/api/portraits/women/28.jpg",
+                url: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=2070",
+                tags: ["model", "architectural", "close-up", "detail"],
+                category: "modern",
+                downloads: 640,
+                likes: 150,
+                resolution: "4K"
+            }
+        ];
+
+        // DOM elements
+        const imageGrid = document.getElementById('image-grid');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const sortSelect = document.getElementById('sort-select');
+        const searchInput = document.getElementById('search-input');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxInfo = document.getElementById('lightbox-info');
+        const lightboxClose = document.getElementById('lightbox-close');
+        const lightboxPrev = document.getElementById('lightbox-prev');
+        const lightboxNext = document.getElementById('lightbox-next');
+        const viewFeaturedBtn = document.getElementById('view-featured-btn');
+
+        // Current state
